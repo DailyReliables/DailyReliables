@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5f5f7">
+<title>Daily Reliables</title>
+<style>
+:root{--bg:#f5f5f7;--ink:#1d1d1f;--muted:#6e6e73;--line:#d2d2d7;--blue:#0071e3;--card:#fff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.top{height:54px;position:sticky;top:0;z-index:4;background:#ffffffdf;backdrop-filter:blur(18px);border-bottom:1px solid #e7e7e9;display:flex;align-items:center;justify-content:space-between;padding:0 max(5%,calc((100% - 1120px)/2))}
+.logo{font-weight:700;letter-spacing:-.5px}.logo span{color:var(--blue)}nav{display:flex;gap:25px;font-size:12px;color:#424245}.basket{border:1px solid var(--line);border-radius:99px;background:#fff;padding:9px 15px;font-size:12px;cursor:pointer}
+.hero{max-width:1120px;margin:26px auto 0;padding:72px 7%;min-height:360px;border-radius:28px;background:linear-gradient(115deg,#fff,#e8edf3);display:flex;align-items:center;justify-content:space-between;overflow:hidden}.hero-copy{max-width:540px}.eyebrow{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);font-weight:700}.hero h1{font-size:clamp(44px,6vw,68px);letter-spacing:-3px;line-height:1.02;margin:16px 0}.hero p{color:var(--muted);font-size:14px;line-height:1.7;max-width:410px}.primary{display:inline-block;background:var(--blue);color:#fff;padding:12px 18px;border-radius:99px;font-size:12px;font-weight:650;text-decoration:none;margin-top:12px}.hero-orb{width:220px;height:220px;flex:none;margin-right:4%;border-radius:50%;background:linear-gradient(140deg,#dbe5f0,#fff);box-shadow:inset -20px -20px 50px #9aacc455,0 25px 55px #52647b20;display:grid;place-items:center;color:#71869d;font-size:54px;font-weight:700;letter-spacing:-5px}
+main{max-width:1120px;margin:auto;padding:25px 20px 70px}.heading{display:flex;align-items:end;justify-content:space-between;gap:18px;margin:50px 0 22px}.heading h2{font-size:30px;letter-spacing:-1.2px;margin:6px 0}.search{width:min(280px,45vw);padding:11px 16px;border:1px solid var(--line);border-radius:99px;background:#fff;font:inherit;font-size:12px;outline:none}.filters{display:flex;gap:8px;overflow:auto;margin-bottom:20px}.filter{white-space:nowrap;border:1px solid var(--line);background:#fff;border-radius:99px;padding:9px 15px;font-size:12px;cursor:pointer}.filter.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.product{background:var(--card);border:1px solid #e7e7e9;border-radius:20px;overflow:hidden}.photo{height:220px;background:linear-gradient(145deg,#f0f1f3,#e3e8ee);display:grid;place-items:center;color:#9ca8b5;font-size:42px;font-weight:600}.photo img{width:100%;height:100%;object-fit:contain}.product-media{padding:12px;background:#f5f6f8}.product-media img{display:block;width:100%;height:190px;object-fit:contain;background:#fff;border-radius:12px}.product-media video{display:block;width:100%;max-height:190px;margin-top:10px;border-radius:12px;background:#111}.media-caption{font-size:10px;color:var(--muted);margin:7px 2px 0}.pbody{padding:17px}.pbody h3{font-size:15px;margin:0 0 7px}.pbody p{font-size:12px;color:var(--muted);line-height:1.5;min-height:36px;margin:0 0 15px}.pfoot{display:flex;justify-content:space-between;align-items:center}.price{font-weight:700;font-size:15px}.add{border:0;border-radius:99px;background:var(--blue);color:#fff;padding:9px 14px;font-size:11px;font-weight:650;cursor:pointer}
+.about{margin-top:65px;background:#fff;border:1px solid #e7e7e9;border-radius:22px;padding:28px;display:grid;grid-template-columns:1fr 1fr;gap:30px}.about h2{font-size:25px;letter-spacing:-1px;margin:7px 0}.about p{font-size:13px;color:var(--muted);line-height:1.7}.about .fine{font-size:10px}
+footer{text-align:center;padding:28px 15px;border-top:1px solid var(--line);font-size:11px;color:var(--muted)}
+.shade{position:fixed;inset:0;background:#0006;z-index:8;display:none}.shade.show{display:block}.drawer{position:fixed;z-index:9;right:0;top:0;height:100dvh;width:min(420px,100%);background:white;padding:24px;transform:translateX(105%);transition:transform .25s;display:flex;flex-direction:column}.drawer.show{transform:translateX(0)}.dhead{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:15px}.dhead h2{margin:0;font-size:23px}.close{border:0;background:none;font-size:28px;cursor:pointer}.items{overflow:auto;flex:1}.line{display:flex;justify-content:space-between;gap:12px;padding:15px 0;border-bottom:1px solid var(--line);font-size:12px}.qty{display:flex;align-items:center;gap:8px}.qty button{border:1px solid var(--line);background:white;border-radius:50%;width:25px;height:25px;cursor:pointer}.bottom{border-top:1px solid var(--line);padding-top:17px}.total{display:flex;justify-content:space-between;font-weight:700}.checkout{width:100%;margin-top:15px;padding:14px;border:0;border-radius:99px;background:var(--blue);color:#fff;font-weight:700;cursor:pointer}.message{font-size:11px;line-height:1.5;color:var(--muted);margin-top:10px}.message.error{color:#b42318}
+@media(max-width:760px){nav{display:none}.hero{margin:14px 12px;padding:48px 8%;min-height:330px}.hero-orb{width:140px;height:140px;margin-right:-20px;font-size:38px}.hero h1{font-size:43px}.grid{grid-template-columns:repeat(2,1fr);gap:11px}.photo{height:155px}.pbody{padding:12px}.pbody p{font-size:11px}.add{padding:8px 10px}.about{grid-template-columns:1fr;padding:20px}.heading{align-items:start;flex-direction:column}.search{width:100%}}
+@media(max-width:420px){.hero-orb{display:none}.grid{grid-template-columns:repeat(2,1fr)}.photo{height:135px}.product-media{padding:8px}.product-media img,.product-media video{height:125px}}
+</style>
+<script id="Cookiebot" src="https://consent.cookiebot.com/uc.js" data-cbid="ff5e6b67-6ec6-431c-be9d-f809a8d7152c" data-blockingmode="auto" type="text/javascript"></script>
+<script async src="https://js.stripe.com/v3/buy-button.js"></script>
+</head>
+<body>
+<header class="top">
+ <a class="logo" href="#">Daily <span>Reliables.</span></a>
+ <nav><a href="#shop">Shop</a><a href="#about">About</a></nav>
+ <button class="basket" id="open">Basket <b id="count">0</b></button>
+</header>
+<section class="hero">
+ <div class="hero-copy"><div class="eyebrow">Thoughtful finds for everyday life</div><h1>Everyday essentials.<br>Made simpler.</h1><p>Discover practical products chosen to make your day a little easier. A considered collection, without the clutter.</p><a class="primary" href="#shop">Explore the collection ↗</a></div>
+ <div class="hero-orb" aria-hidden="true">DR</div>
+</section>
+<main>
+ <section id="shop">
+  <div class="heading"><div><div class="eyebrow">The collection</div><h2>Find your next favourite.</h2></div><input id="search" class="search" placeholder="Search products..." aria-label="Search products"></div>
+  <div class="filters"><button class="filter active" data-cat="All">All products</button><button class="filter" data-cat="Home">Home</button><button class="filter" data-cat="Tech">Tech</button><button class="filter" data-cat="Lifestyle">Lifestyle</button></div>
+  <div class="grid" id="products"></div><p id="empty" hidden>No products match your search.</p>
+ </section>
+ <section class="about" id="about"><div><div class="eyebrow">Our approach</div><h2>Useful things. Clear choices.</h2><p>We focus on practical products and straightforward information. Product availability, delivery estimates and returns information will be shown clearly before purchase.</p><p class="fine">Daily Reliables is an independent retailer and is not affiliated with Alibaba Group.</p></div><div><div class="eyebrow">Questions?</div><h2>We're here to help.</h2><p>Add your business email, returns address and customer support details here before opening the store.</p></div></section>
+</main>
+<footer>© <span id="year"></span> Daily Reliables · Independent online retailer · Replace with your business contact details</footer>
+<div class="shade" id="shade"></div>
+<aside class="drawer" id="drawer" aria-label="Shopping basket"><div class="dhead"><h2>Your basket</h2><button class="close" id="close" aria-label="Close basket">×</button></div><div class="items" id="items"></div><div class="bottom"><div class="total"><span>Subtotal</span><span id="subtotal">£0.00</span></div><button class="checkout" id="checkout">Continue to secure checkout</button><p class="message" id="message">Checkout will be enabled once the secure Stripe backend is configured.</p></div></aside>
+<script>
+/*
+ DAILY RELIABLES CATALOGUE
+ Replace demo products with supplier-approved products and images you have permission to use.
+ price is the customer price in GBP. supplierCost is internal bookkeeping data only.
+*/
+const PRODUCTS=[
+ {id:"organiser",name:"Minimal Desk Organiser",category:"Home",description:"A tidy home for the little things on your desk.",price:24.99,supplierCost:8.50,image:""},
+ {id:"lamp",name:"Portable Ambient Lamp",category:"Home",description:"Soft light for slower evenings and cosy corners.",price:34.99,supplierCost:13.00,image:""},
+ {id:"pouch",name:"Everyday Travel Pouch",category:"Lifestyle",description:"Keep daily essentials together wherever you go.",price:18.50,supplierCost:5.50,image:""},
+ {id:"cablekit",name:"Cable Tidy Kit",category:"Tech",description:"A simple way to keep cables neat and organised.",price:12.99,supplierCost:3.00,image:""},
+ {id:"bottle",name:"Insulated Bottle",category:"Lifestyle",description:"A reusable bottle for commutes and weekends.",price:22.00,supplierCost:7.00,image:""},
+ {id:"stand",name:"Adjustable Phone Stand",category:"Tech",description:"A compact stand for hands-free viewing.",price:16.99,supplierCost:4.50,image:""},
+ {id:"8bitdo-ultimate-2",name:"8BitDo Ultimate 2 Wireless Gaming Controller",category:"Tech",description:"Wireless gaming controller with a compact USB receiver.",price:null,supplierCost:null,image:"8bitdo-controller.jpg",video:"8BitDo_Controller%20AD.mp4"}
+];
+// When the backend is deployed, set this to its public HTTPS URL, e.g. https://api.yourdomain.com
+// Never put your Stripe SECRET key in this file. The backend holds it securely.
+const CHECKOUT_ENDPOINT="https://YOUR-BACKEND-DOMAIN.example/api/create-checkout-session";
+let cart=JSON.parse(localStorage.getItem("daily-reliables-cart")||"{}"),active="All";
+const gbp=n=>new Intl.NumberFormat("en-GB",{style:"currency",currency:"GBP"}).format(Number(n)||0);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function renderProducts(){const q=document.getElementById("search").value.toLowerCase();const list=PRODUCTS.filter(p=>(active==="All"||p.category===active)&&(`${p.name} ${p.description}`).toLowerCase().includes(q));document.getElementById("products").innerHTML=list.map(p=>`<article class="product">${p.video?`<div class="product-media"><img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy"><video controls playsinline preload="metadata" poster="${esc(p.image)}"><source src="${esc(p.video)}" type="video/mp4">Your browser does not support MP4 video.</video><div class="media-caption">Product image and promotional video</div></div>`:`<div class="photo">${p.image?`<img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy">`:esc(p.name.slice(0,1))}</div>`}<div class="pbody"><h3>${esc(p.name)}</h3><p>${esc(p.description)}</p><div class="pfoot"><span class="price">${p.price==null?"Price coming soon":gbp(p.price)}</span>${p.id==="8bitdo-ultimate-2"?`<stripe-buy-button
+ buy-button-id="buy_btn_1UlmYuCZs6aWIaOCxHWWuIzS"
+ publishable-key="pk_live_51U3Y9CCZs6aWIaOCxNMFAThDJ0jGo2yBeEPROlKRX6mYNmULapJTJoR9P5BCphgNuAMloKRWBwymIxVAJZ2KuP5g005uTghNdm">
+</stripe-buy-button>`:`<button class="add" data-add="${esc(p.id)}" ${p.price==null?"disabled title=\"Set a price before selling\"":""}>${p.price==null?"Coming soon":"Add +"}</button>`}</div></div></article>`).join("");document.getElementById("empty").hidden=list.length>0;document.querySelectorAll("[data-add]").forEach(b=>b.onclick=()=>{cart[b.dataset.add]=(cart[b.dataset.add]||0)+1;save();renderCart();openCart()})}
+function save(){localStorage.setItem("daily-reliables-cart",JSON.stringify(cart))}
+function renderCart(){let rows=Object.entries(cart).filter(([id])=>PRODUCTS.some(p=>p.id===id)),sum=0,count=0;document.getElementById("items").innerHTML=rows.length?rows.map(([id,q])=>{const p=PRODUCTS.find(x=>x.id===id);sum+=p.price*q;count+=q;return `<div class="line"><div><b>${esc(p.name)}</b><br><span style="color:#6e6e73">${gbp(p.price)} each</span></div><div class="qty"><button data-q="${esc(id)}" data-d="-1">−</button>${q}<button data-q="${esc(id)}" data-d="1">+</button></div></div>`}).join(""):'<p style="color:#6e6e73">Your basket is empty.</p>';document.getElementById("subtotal").textContent=gbp(sum);document.getElementById("count").textContent=count;document.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>{const id=b.dataset.q;cart[id]=(cart[id]||0)+Number(b.dataset.d);if(cart[id]<=0)delete cart[id];save();renderCart()})}
+function openCart(){document.getElementById("drawer").classList.add("show");document.getElementById("shade").classList.add("show")}
+function closeCart(){document.getElementById("drawer").classList.remove("show");document.getElementById("shade").classList.remove("show")}
+document.getElementById("open").onclick=openCart;document.getElementById("close").onclick=closeCart;document.getElementById("shade").onclick=closeCart;document.getElementById("search").oninput=renderProducts;
+document.querySelectorAll("[data-cat]").forEach(b=>b.onclick=()=>{active=b.dataset.cat;document.querySelectorAll("[data-cat]").forEach(x=>x.classList.toggle("active",x===b));renderProducts()});
+document.getElementById("checkout").onclick=async()=>{const msg=document.getElementById("message");const items=Object.entries(cart).filter(([id,q])=>PRODUCTS.some(p=>p.id===id)&&q>0).map(([id,quantity])=>({id,quantity}));if(!items.length){msg.textContent="Your basket is empty.";return}if(CHECKOUT_ENDPOINT.includes("YOUR-BACKEND-DOMAIN")){msg.textContent="Stripe is not connected yet. Once your backend is deployed, add its URL to CHECKOUT_ENDPOINT in this file.";return}const btn=document.getElementById("checkout");btn.disabled=true;btn.textContent="Connecting to Stripe…";msg.textContent="Creating secure checkout…";try{const response=await fetch(CHECKOUT_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({items})});const data=await response.json();if(!response.ok||!data.url)throw new Error(data.error||"Could not start checkout.");window.location.assign(data.url)}catch(e){msg.textContent=e.message||"Checkout could not be started. Please try again.";msg.classList.add("error")}finally{btn.disabled=false;btn.textContent="Continue to secure checkout"}};
+document.getElementById("year").textContent=new Date().getFullYear();renderProducts();renderCart();
+</script>
+</body></html>
